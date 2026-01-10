@@ -1,10 +1,25 @@
-import React,{useState} from 'react';
+import React,{useState, useEffect} from 'react';
 import './style.css';
 
 
 
 const Counter: React.FC = () =>{
     const [count,setCount] = useState(0);
+
+    useEffect(() =>{
+        console.log("Counter Mounted");
+        return function(){
+            console.log("Counter Unmounted");
+        }
+    },[]);  
+
+    useEffect(()=>{
+        console.log("Count Updated:", count);
+
+        return ()=>{
+            console.log("Cleanup for count:", count);
+        }
+    },[count]);
 
     const handleInc = () =>{
         setCount(count+1);
